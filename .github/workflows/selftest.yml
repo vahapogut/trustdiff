@@ -59,7 +59,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           # The newest 1.26 patch release, as in ci.yml; go-version-file would
           # install the bare "go 1.26.0" directive version because GOTOOLCHAIN
@@ -129,7 +129,7 @@ jobs:
           steps.sarif.outputs.found == 'true' &&
           (github.event_name == 'workflow_dispatch' ||
            github.event.pull_request.head.repo.full_name == github.repository)
-        uses: github/codeql-action/upload-sarif@1c5b675653bb5c22dbe9b12b556ec555138e09fd # v4.38.1
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
           sarif_file: trustdiff.sarif
           # Keeps trustdiff's findings apart from other analyses of the same commit.
